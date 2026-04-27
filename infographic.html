@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:#0F0820;
+    color:#F3F0FF;
+    width:1080px;
+    direction:rtl;
+  }
+
+  /* ── HERO ── */
+  .hero{
+    background:linear-gradient(160deg,#1A0845 0%,#2D1B69 45%,#6C3FC5 100%);
+    padding:52px 60px 44px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;top:-90px;left:-90px;
+    width:320px;height:320px;
+    background:radial-gradient(circle,rgba(192,132,252,.22) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .hero::after{
+    content:'';position:absolute;bottom:-70px;right:-70px;
+    width:260px;height:260px;
+    background:radial-gradient(circle,rgba(245,158,11,.14) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .hero-badge{
+    display:inline-block;
+    background:rgba(192,132,252,.18);
+    border:1px solid #C084FC;
+    color:#C084FC;
+    padding:6px 22px;border-radius:50px;
+    font-size:14px;margin-bottom:16px;letter-spacing:1px;
+  }
+  .hero h1{font-size:38px;font-weight:900;color:#fff;margin-bottom:12px;position:relative;z-index:1;}
+  .hero h1 span{color:#C084FC;}
+  .hero p{font-size:15px;color:rgba(255,255,255,.72);max-width:680px;margin:0 auto;position:relative;z-index:1;}
+  .hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;position:relative;z-index:1;}
+  .pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 18px;border-radius:50px;font-size:13px;}
+
+  /* ── SHARED ── */
+  .wrap{padding:0 48px;}
+  .sec{margin:40px 0;}
+  .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .sec-title .ico{
+    width:46px;height:46px;
+    background:linear-gradient(135deg,#6C3FC5,#C084FC);
+    border-radius:13px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;flex-shrink:0;
+  }
+  .sec-title h2{font-size:22px;font-weight:700;color:#fff;}
+  .sec-title p{font-size:13px;color:#A78BFA;}
+
+  /* ── STRATEGY ── */
+  .strat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .strat-card{
+    background:#1A1330;border:1px solid #3D2B6B;border-radius:16px;
+    padding:20px 14px;text-align:center;
+  }
+  .strat-card .si{font-size:28px;margin-bottom:8px;}
+  .strat-card h3{font-size:14px;font-weight:700;color:#C084FC;margin-bottom:6px;}
+  .strat-card p{font-size:12px;color:rgba(255,255,255,.6);}
+
+  /* ── MEDS ── */
+  .meds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .med-card{
+    background:linear-gradient(135deg,#1A1330,#251B40);
+    border:1px solid #3D2B6B;border-radius:16px;padding:18px 16px;
+    display:flex;align-items:flex-start;gap:12px;
+  }
+  .med-ico{
+    width:46px;height:46px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;flex-shrink:0;
+  }
+  .med-ico.rx{background:linear-gradient(135deg,#1D4ED8,#3B82F6);}
+  .med-ico.supp{background:linear-gradient(135deg,#059669,#34D399);}
+  .med-card h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+  .med-card p{font-size:11px;color:rgba(255,255,255,.58);}
+  .med-card .timing{
+    display:inline-block;margin-top:7px;
+    background:rgba(192,132,252,.15);color:#C084FC;
+    padding:3px 10px;border-radius:50px;font-size:11px;
+  }
+
+  /* ── SUPPLEMENT NOTE ── */
+  .supp-note{
+    background:linear-gradient(135deg,#1C1917,#292524);
+    border:1px solid #78716C;border-radius:16px;
+    padding:18px 22px;margin-bottom:0;
+    display:flex;gap:16px;align-items:center;
+  }
+  .supp-note .supp-imgs{display:flex;gap:8px;align-items:center;flex-shrink:0;}
+  .supp-note img{width:58px;height:58px;border-radius:10px;object-fit:contain;background:#fff;padding:4px;}
+  .supp-note .arrow{font-size:22px;color:#C084FC;}
+  .supp-note h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:5px;}
+  .supp-note p{font-size:12px;color:rgba(255,255,255,.62);}
+
+  /* ── PRODUCTS ── */
+  .prod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .prod-card{
+    background:#1A1330;border:1px solid #3D2B6B;border-radius:14px;
+    overflow:hidden;text-align:center;
+  }
+  .prod-card.paused{opacity:.5;border-color:#DC2626;position:relative;}
+  .prod-card.paused::after{
+    content:'⏸ موقوف';position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    background:#DC2626;color:#fff;font-size:9px;padding:2px 7px;border-radius:50px;white-space:nowrap;
+  }
+  .prod-card img{width:100%;height:110px;object-fit:contain;padding:10px;background:#fff;}
+  .prod-card .pi{padding:8px 8px 12px;}
+  .prod-card .pn{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px;}
+  .prod-card .pr{font-size:10px;color:#A78BFA;}
+  .prod-card .pt{
+    display:inline-block;margin-top:5px;padding:2px 9px;
+    border-radius:50px;font-size:9px;font-weight:700;
+  }
+  .tg{background:rgba(5,150,105,.2);color:#34D399;border:1px solid #059669;}
+  .tgo{background:rgba(245,158,11,.2);color:#FCD34D;border:1px solid #F59E0B;}
+  .tr{background:rgba(220,38,38,.2);color:#FCA5A5;border:1px solid #DC2626;}
+  .tb{background:rgba(59,130,246,.2);color:#93C5FD;border:1px solid #3B82F6;}
+  .tp{background:rgba(139,92,246,.2);color:#C4B5FD;border:1px solid #8B5CF6;}
+
+  /* ── WEEKLY SCHEDULE ── */
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+  .day-col{
+    background:#1A1330;border:1px solid #3D2B6B;border-radius:14px;
+    overflow:hidden;
+  }
+  .day-head{
+    padding:10px 8px;text-align:center;
+    font-size:12px;font-weight:700;color:#fff;
+  }
+  .day-head.wash{background:linear-gradient(135deg,#2D1B69,#6C3FC5);}
+  .day-head.rest{background:#251B40;}
+  .day-head.natural{background:linear-gradient(135deg,#064E3B,#059669);}
+  .day-head.color{background:linear-gradient(135deg,#4C1D95,#7C3AED);}
+  .day-body{padding:10px 8px;}
+  .day-item{
+    display:flex;align-items:center;gap:6px;
+    padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:10px;color:rgba(255,255,255,.8);
+  }
+  .day-item:last-child{border-bottom:none;}
+  .day-item img{width:26px;height:26px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex-shrink:0;}
+  .day-item .di-text strong{color:#C084FC;display:block;font-size:10px;}
+  .day-item .di-text span{font-size:9px;color:rgba(255,255,255,.5);}
+
+  /* ── DAILY ROUTINE ── */
+  .daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .daily-card{background:#1A1330;border:1px solid #3D2B6B;border-radius:16px;overflow:hidden;}
+  .daily-head{padding:14px 18px;display:flex;align-items:center;gap:10px;}
+  .daily-head.morning{background:linear-gradient(135deg,#92400E,#F59E0B);}
+  .daily-head.night{background:linear-gradient(135deg,#1E1B4B,#4338CA);}
+  .daily-head h3{font-size:16px;font-weight:700;color:#fff;}
+  .daily-body{padding:14px 18px;}
+  .d-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+  .d-step:last-child{border-bottom:none;}
+  .d-step img{width:38px;height:38px;border-radius:8px;object-fit:contain;background:#fff;padding:3px;flex-shrink:0;}
+  .d-step h4{font-size:13px;font-weight:700;color:#fff;}
+  .d-step p{font-size:11px;color:rgba(255,255,255,.58);margin-top:2px;}
+
+  /* ── STOP ── */
+  .stop-box{
+    background:linear-gradient(135deg,#450A0A,#7F1D1D);
+    border:1px solid #DC2626;border-radius:18px;padding:24px;
+    display:flex;gap:22px;align-items:center;
+  }
+  .stop-box img{width:130px;height:130px;border-radius:14px;object-fit:contain;background:#fff;padding:8px;filter:grayscale(50%);flex-shrink:0;}
+  .stop-box h3{font-size:17px;font-weight:700;color:#FCA5A5;margin-bottom:8px;}
+  .stop-box p{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:6px;}
+  .stop-box .reintro{
+    display:inline-block;
+    background:rgba(245,158,11,.2);border:1px solid #F59E0B;
+    color:#FCD34D;padding:4px 14px;border-radius:50px;font-size:12px;margin-top:6px;
+  }
+
+  /* ── MASKS ── */
+  .mask-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .mask-card{
+    background:linear-gradient(135deg,#064E3B,#065F46);
+    border:1px solid #059669;border-radius:18px;padding:22px;
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .mask-card img{width:100px;height:100px;border-radius:14px;object-fit:contain;background:#fff;padding:6px;flex-shrink:0;}
+  .mask-card h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;}
+  .mask-card ul{list-style:none;}
+  .mask-card ul li{font-size:12px;color:rgba(255,255,255,.78);padding:4px 0;display:flex;gap:7px;}
+  .mask-card ul li::before{content:'✓';color:#34D399;font-weight:700;flex-shrink:0;}
+
+  /* ── TIMELINE ── */
+  .tl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .tl-card{
+    background:#1A1330;border:1px solid #3D2B6B;border-radius:14px;padding:18px 16px;
+    position:relative;
+  }
+  .tl-card::before{
+    content:'';position:absolute;top:0;right:0;left:0;height:3px;
+    background:linear-gradient(90deg,#6C3FC5,#C084FC);
+    border-radius:14px 14px 0 0;
+  }
+  .tl-period{font-size:11px;color:#C084FC;font-weight:700;margin-bottom:6px;}
+  .tl-card h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .tl-card p{font-size:11px;color:rgba(255,255,255,.6);}
+
+  /* ── TWO COL ── */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .info-card{background:#1A1330;border:1px solid #3D2B6B;border-radius:16px;padding:20px;}
+  .info-card h3{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+  .info-card ul{list-style:none;}
+  .info-card ul li{
+    font-size:12px;color:rgba(255,255,255,.72);
+    padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);
+    display:flex;gap:7px;align-items:flex-start;
+  }
+  .info-card ul li:last-child{border-bottom:none;}
+  .info-card ul li .b{flex-shrink:0;margin-top:1px;}
+
+  /* ── DIVIDER ── */
+  .div{height:1px;background:#3D2B6B;margin:36px 0;}
+
+  /* ── FOOTER ── */
+  footer{
+    text-align:center;padding:28px 20px;
+    border-top:1px solid #3D2B6B;
+    color:rgba(255,255,255,.38);font-size:12px;
+  }
+  footer strong{color:#C084FC;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🔬 روتين طبي متخصص</div>
+  <h1>روتينك المتكامل لـ<span> الشعر الكيرلي</span></h1>
+  <p>مصمم خصيصاً لحالتك: تساقط وراثي · تلف من الصبغة · تراكم بروتين · هدف واحد — شعر كيرلي كثيف وصحي</p>
+  <div class="hero-pills">
+    <span class="pill">💊 مينوكسيديل فموي 2.5mg</span>
+    <span class="pill">💊 فيناستيريد 5mg</span>
+    <span class="pill">🌿 أرغان + جوجوبا</span>
+    <span class="pill">🧴 فينتي هير</span>
+    <span class="pill">🔴 ديركوس أمينيكسيل</span>
+    <span class="pill">💜 شيمر لايتس</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- STRATEGY -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">🎯</div>
+      <div><h2>الاستراتيجية العلاجية</h2><p>أربع ركائز أساسية لروتينك</p></div>
+    </div>
+    <div class="strat-grid">
+      <div class="strat-card"><div class="si">🛑</div><h3>وقف تراكم البروتين</h3><p>إيقاف Viviscal مؤقتاً لأن الكيراتين يزيد الجفاف والصلابة</p></div>
+      <div class="strat-card"><div class="si">💧</div><h3>ترطيب عميق</h3><p>Fenty Hair هو مصدرك الأساسي للرطوبة واسترجاع الكيرل</p></div>
+      <div class="strat-card"><div class="si">🔬</div><h3>مكافحة التساقط</h3><p>مينوكسيديل + فيناستيريد + ديركوس + نوفوفان يعملون معاً</p></div>
+      <div class="strat-card"><div class="si">🎨</div><h3>حماية اللون</h3><p>شيمر لايتس مرة واحدة أسبوعياً فقط لمنع الاصفرار</p></div>
+    </div>
+  </div>
+
+  <!-- MEDS -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">💊</div>
+      <div><h2>الأدوية الموصوفة</h2><p>لا تتوقفي عنها إلا بأمر طبيبك</p></div>
+    </div>
+    <div class="meds-grid">
+      <div class="med-card">
+        <div class="med-ico rx">💊</div>
+        <div><h3>مينوكسيديل فموي 2.5mg</h3><p>يحفز بصيلات الشعر ويزيد تدفق الدم للفروة. التساقط الأولي طبيعي في الأسابيع 4-8.</p><span class="timing">☀️ صباحاً مع الأكل</span></div>
+      </div>
+      <div class="med-card">
+        <div class="med-ico rx">💊</div>
+        <div><h3>فيناستيريد 5mg</h3><p>يوقف تحول التستوستيرون إلى DHT. يحتاج 3-6 أشهر لتظهر نتائجه.</p><span class="timing">☀️ صباحاً مع الأكل</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLEMENTS -->
+  <div class="sec" style="margin-top:-10px">
+    <div class="supp-note">
+      <div class="supp-imgs">
+        <img src="images/maryruth_daily.jpg" alt="Daily"/>
+        <div class="arrow">→</div>
+        <img src="images/maryruth_liposomal.png" alt="Liposomal"/>
+      </div>
+      <div>
+        <h3>🌿 المكملات الغذائية — قاعدة مهمة جداً</h3>
+        <p><strong>لا تأخذي الاثنين معاً أبداً.</strong> ابدئي بـ MaryRuth Daily Liquid Hair Formula حتى تنتهي الزجاجة كاملة، ثم انتقلي إلى MaryRuth Liposomal Hair Growth. الجمع بينهما يسبب زيادة البيوتين وخلل هرموني.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">🧴</div>
+      <div><h2>منتجاتك الحالية</h2><p>كل منتج ودوره في الروتين</p></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <img src="images/shimmer_lights.jpg" alt="Shimmer Lights"/>
+        <div class="pi"><div class="pn">Shimmer Lights</div><div class="pr">شامبو + بلسم</div><span class="pt tp">مرة/أسبوع فقط</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/revitalash_set.jpg" alt="RevitaLash"/>
+        <div class="pi"><div class="pn">RevitaLash Thickening</div><div class="pr">شامبو + بلسم</div><span class="pt tg">مرتين/أسبوع</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/dermedic_capilarte.png" alt="Dermedic"/>
+        <div class="pi"><div class="pn">Dermedic Capilarte</div><div class="pr">شامبو تنقية الفروة</div><span class="pt tp">مرة/أسبوع</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/fenty_hair.jpg" alt="Fenty"/>
+        <div class="pi"><div class="pn">Fenty Hair</div><div class="pr">طقم كامل للكيرل</div><span class="pt tg">يومياً</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/novophane_regular.jpg" alt="Novophane"/>
+        <div class="pi"><div class="pn">Novophane Lotion</div><div class="pr">لوشن مضاد للتساقط</div><span class="pt tgo">يومياً ليلاً</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/novophane_chronic.jpg" alt="Novophane Chronic"/>
+        <div class="pi"><div class="pn">Novophane Chronic</div><div class="pr">لوشن تساقط مزمن</div><span class="pt tgo">بالتناوب</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/argan_jojoba.jpg" alt="Oils"/>
+        <div class="pi"><div class="pn">أرغان + جوجوبا</div><div class="pr">زيوت طبيعية</div><span class="pt tg">2-3 مرات/أسبوع</span></div>
+      </div>
+      <div class="prod-card">
+        <img src="images/sidr.jpg" alt="Sidr"/>
+        <div class="pi"><div class="pn">سدر طبيعي</div><div class="pr">قناع طبيعي للفروة</div><span class="pt tg">مرة/أسبوع</span></div>
+      </div>
+
+      <div class="prod-card">
+        <img src="images/maryruth_daily.jpg" alt="MaryRuth"/>
+        <div class="pi"><div class="pn">MaryRuth Daily</div><div class="pr">مكمل سائل للشعر</div><span class="pt tg">صباحاً يومياً</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">📅</div>
+      <div><h2>الجدول الأسبوعي</h2><p>توزيع دقيق لكل منتج على أيام الأسبوع</p></div>
+    </div>
+    <div class="week-grid">
+
+      <!-- Monday -->
+      <div class="day-col">
+        <div class="day-head wash">الاثنين<br/><span style="font-size:10px;font-weight:400">تنقية + غسيل</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/dermedic_capilarte.png"/><div class="di-text"><strong>Dermedic Capilarte</strong><span>تنقية الفروة</span></div></div>
+          <div class="day-item"><img src="images/revitalash_conditioner.jpg"/><div class="di-text"><strong>RevitaLash Conditioner</strong><span>5 دقائق</span></div></div>
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Leave-in</strong><span>اسكرنشي للأعلى</span></div></div>
+          <div class="day-item"><img src="images/novophane_regular.jpg"/><div class="di-text"><strong>Novophane ليلاً</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+      <!-- Tuesday -->
+      <div class="day-col">
+        <div class="day-head rest">الثلاثاء<br/><span style="font-size:10px;font-weight:400">يوم راحة</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Leave-in</strong><span>رشي ماء + اسكرنش</span></div></div>
+          <div class="day-item"><img src="images/novophane_regular.jpg"/><div class="di-text"><strong>Novophane ليلاً</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+      <!-- Wednesday -->
+      <div class="day-col">
+        <div class="day-head wash">الأربعاء<br/><span style="font-size:10px;font-weight:400">غسيل بالشامبو</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/revitalash_shampoo.jpg"/><div class="di-text"><strong>RevitaLash Shampoo</strong><span>3 دقائق تدليك</span></div></div>
+          <div class="day-item"><img src="images/revitalash_conditioner.jpg"/><div class="di-text"><strong>RevitaLash Conditioner</strong><span>+ Fenty Leave-in</span></div></div>
+          <div class="day-item"><img src="images/novophane_chronic.jpg"/><div class="di-text"><strong>Novophane Chronic</strong><span>النسخة الزرقاء</span></div></div>
+        </div>
+      </div>
+
+      <!-- Thursday -->
+      <div class="day-col">
+        <div class="day-head rest">الخميس<br/><span style="font-size:10px;font-weight:400">يوم الزيوت</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/argan_jojoba.jpg"/><div class="di-text"><strong>أرغان 2-3 قطرات</strong><span>أطراف فقط</span></div></div>
+          <div class="day-item"><img src="images/novophane_regular.jpg"/><div class="di-text"><strong>Novophane ليلاً</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+      <!-- Friday -->
+      <div class="day-col">
+        <div class="day-head natural">الجمعة<br/><span style="font-size:10px;font-weight:400">قناع السدر</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/sidr.jpg"/><div class="di-text"><strong>سدر + جوجوبا</strong><span>30-45 دقيقة</span></div></div>
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Shampoo</strong><span>بعد السدر</span></div></div>
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Deep Mask</strong><span>10-15 دقيقة</span></div></div>
+          <div class="day-item"><img src="images/novophane_regular.jpg"/><div class="di-text"><strong>Novophane ليلاً</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+      <!-- Saturday -->
+      <div class="day-col">
+        <div class="day-head rest">السبت<br/><span style="font-size:10px;font-weight:400">يوم راحة</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Leave-in</strong><span>رشي ماء + اسكرنش</span></div></div>
+          <div class="day-item"><img src="images/novophane_chronic.jpg"/><div class="di-text"><strong>Novophane Chronic</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+      <!-- Sunday -->
+      <div class="day-col">
+        <div class="day-head color">الأحد<br/><span style="font-size:10px;font-weight:400">حماية اللون</span></div>
+        <div class="day-body">
+          <div class="day-item"><img src="images/shimmer_lights.jpg"/><div class="di-text"><strong>Shimmer Lights</strong><span>3-5 دقائق فقط</span></div></div>
+          <div class="day-item"><img src="images/shimmer_lights.jpg"/><div class="di-text"><strong>Shimmer بلسم</strong><span>5 دقائق</span></div></div>
+          <div class="day-item"><img src="images/fenty_hair.jpg"/><div class="di-text"><strong>Fenty Deep Mask</strong><span>10 دقائق</span></div></div>
+          <div class="day-item"><img src="images/novophane_regular.jpg"/><div class="di-text"><strong>Novophane ليلاً</strong><span>فروة جافة</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- DAILY ROUTINE -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">⏰</div>
+      <div><h2>الروتين اليومي</h2><p>صباحاً ومساءً — كل يوم بدون استثناء</p></div>
+    </div>
+    <div class="daily-grid">
+      <div class="daily-card">
+        <div class="daily-head morning"><span style="font-size:22px">☀️</span><h3>الروتين الصباحي</h3></div>
+        <div class="daily-body">
+          <div class="d-step">
+            <img src="images/maryruth_daily.jpg" alt="MaryRuth"/>
+            <div><h4>💊 الدواء والمكمل</h4><p>مينوكسيديل 2.5mg + فيناستيريد 5mg + MaryRuth Daily مع الأكل</p></div>
+          </div>
+          <div class="d-step">
+            <img src="images/fenty_hair.jpg" alt="Fenty"/>
+            <div><h4>💧 تحديث الكيرل</h4><p>رشي الشعر بالماء + Fenty Leave-in + اسكرنشي للأعلى</p></div>
+          </div>
+          <div class="d-step">
+            <img src="images/argan_jojoba.jpg" alt="Argan"/>
+            <div><h4>✨ حماية الأطراف (اختياري)</h4><p>قطرتان من زيت الأرغان على الأطراف فقط</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="daily-card">
+        <div class="daily-head night"><span style="font-size:22px">🌙</span><h3>الروتين الليلي</h3></div>
+        <div class="daily-body">
+          <div class="d-step">
+            <img src="images/novophane_regular.jpg" alt="Novophane"/>
+            <div><h4>💆 لوشن نوفوفان</h4><p>على الفروة الجافة — دلكي برفق دقيقتين. لا تشطفي.</p></div>
+          </div>
+
+          <div class="d-step">
+            <img src="images/fenty_hair.jpg" alt="Fenty"/>
+            <div><h4>🌙 حماية الكيرل</h4><p>نامي على وسادة حرير أو ساتان أو استخدمي بونيه</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- STOP -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">🚫</div>
+      <div><h2>ما يجب إيقافه الآن</h2><p>مؤقتاً حتى يتعافى شعرك</p></div>
+    </div>
+    <div class="stop-box">
+      <img src="images/revitalash_set.jpg" alt="RevitaLash" style="filter:none"/>
+      <div>
+        <h3>⚠️ تنبيه مهم — البروتين والكيراتين</h3>
+        <p>RevitaLash يحتوي على بروتين خفيف. إذا شعرت أن شعرك صلب أو جاف بعد الاستخدام فهذا يعني تراكم بروتين — استبدليه بغسيلة Fenty Hair shampoo لمدة أسبوعين حتى يعود الشعر للمرونة.</p>
+        <p><strong>علامة التوازن الصحيح:</strong> الشعر يشعر بالمرونة عند شده ولا ينكسر، والكيرل يتشكل بسهولة.</p>
+        <span class="reintro">✅ استمري باستخدامه مرتين أسبوعياً مع مراقبة مرونة الشعر</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASKS -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">🌿</div>
+      <div><h2>الخلطات الطبيعية</h2><p>كيف تستخدمينها بأمان</p></div>
+    </div>
+    <div class="mask-grid">
+      <div class="mask-card">
+        <img src="images/sidr.jpg" alt="Sidr"/>
+        <div>
+          <h3>🌿 قناع السدر — الجمعة قبل الغسيل</h3>
+          <ul>
+            <li>2-3 ملاعق سدر + ماء دافئ حتى قوام الزبادي</li>
+            <li>أضيفي ملعقة زيت جوجوبا لمنع الجفاف</li>
+            <li>ضعيه على الفروة والجذور فقط (ليس الأطراف)</li>
+            <li>اتركيه 30-45 دقيقة ثم اشطفي بالماء الدافئ</li>
+            <li>اغسلي بعده بـ Fenty Hair shampoo فقط — ليس RevitaLash</li>
+            <li>أنهي دائماً بـ Fenty Deep Conditioner</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mask-card">
+        <img src="images/argan_jojoba.jpg" alt="Oils"/>
+        <div>
+          <h3>🫙 الزيوت الطبيعية — أرغان وجوجوبا</h3>
+          <ul>
+            <li>زيت الجوجوبا: للفروة أو خلطه مع السدر</li>
+            <li>زيت الأرغان: للأطراف فقط — 2-3 قطرات</li>
+            <li>لا تضعي الأرغان على الفروة — يسد البصيلات</li>
+            <li>لا تضعي أي زيت على الشعر الجاف تماماً</li>
+            <li>الأفضل: ضعيه على الشعر المبلل قليلاً</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- TIMELINE -->
+  <div class="sec">
+    <div class="sec-title">
+      <div class="ico">📈</div>
+      <div><h2>الجدول الزمني للنتائج</h2><p>توقعات واقعية أسبوعاً بأسبوع</p></div>
+    </div>
+    <div class="tl-grid">
+      <div class="tl-card">
+        <div class="tl-period">الأسابيع 1-3</div>
+        <h3>🌱 بداية التعافي</h3>
+        <p>الشعر يبدأ بالشعور بالنعومة. الكيرل يتشكل أفضل. التساقط الأولي من المينوكسيديل طبيعي.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-period">الأسابيع 4-8</div>
+        <h3>💧 استقرار الرطوبة</h3>
+        <p>تلف الصبغة يتحسن. الكيرل أكثر تعريفاً. الفروة تصبح أهدأ وأقل حساسية.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-period">الشهر 3-4</div>
+        <h3>🔬 تراجع التساقط</h3>
+        <p>التساقط ينخفض ملحوظاً. شعر جديد يبدأ بالظهور على الخط الأمامي.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-period">الشهر 6+</div>
+        <h3>🌟 النتائج الكاملة</h3>
+        <p>زيادة ملحوظة في الكثافة. الكيرل يعود بالكامل. خط أمامي أكثر امتلاءً.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISTAKES & SIGNS -->
+  <div class="sec">
+    <div class="two-col">
+      <div class="info-card">
+        <h3 style="color:#FCA5A5">⚠️ أخطاء تجنبيها</h3>
+        <ul>
+          <li><span class="b">🚫</span>Shimmer Lights أكثر من مرة أسبوعياً — يجفف الكيرل</li>
+          <li><span class="b">🚫</span>تخطي البلسم بعد أي شامبو — الشعر المصبوغ يحتاج ترطيباً</li>
+          <li><span class="b">🚫</span>وضع الزيوت على الفروة — يسد البصيلات ويمنع الأدوية</li>
+          <li><span class="b">🚫</span>أخذ المكملين معاً — زيادة البيوتين تسبب مشاكل</li>
+          <li><span class="b">🚫</span>التوقف عن الأدوية فجأة — يعود التساقط أسوأ</li>
+          <li><span class="b">🚫</span>تمشيط الشعر بالفرشاة وهو جاف — يكسر الكيرل</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3 style="color:#34D399">📊 علامات التحسن والتراجع</h3>
+        <ul>
+          <li><span class="b" style="color:#34D399">✅</span>الشعر ناعم ومرن عند شده، الكيرل يتشكل بدون جل</li>
+          <li><span class="b" style="color:#34D399">✅</span>فروة هادئة بدون حكة، شعيرات جديدة صغيرة</li>
+          <li><span class="b" style="color:#34D399">✅</span>الشعر يمتص الماء بسرعة (علامة صحة القشرة)</li>
+          <li><span class="b" style="color:#FCA5A5">⚠️</span>الشعر ينكسر عند الشد (تراكم بروتين — أوقفي Viviscal)</li>
+          <li><span class="b" style="color:#FCA5A5">⚠️</span>فروة حمراء أو حاكة شديدة (التهاب — استشيري طبيبك)</li>
+          <li><span class="b" style="color:#FCA5A5">⚠️</span>الشعر جاف رغم الترطيب (قللي Shimmer Lights)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>هذا الروتين مصمم خصيصاً بناءً على حالتك الطبية ومنتجاتك الحالية.</p>
+  <p style="margin-top:6px">استشيري طبيبك دائماً قبل تغيير جرعات الأدوية الموصوفة &nbsp;·&nbsp; <strong>Manus AI — متخصص تريكولوجي رقمي</strong></p>
+</footer>
+
+</body>
+</html>
